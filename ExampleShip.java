@@ -61,14 +61,14 @@ public class ExampleShip extends BasicSpaceship {
             i = 0;
             return new ThrustCommand('B', 6.5, 1);
         }
-   //     else if ((b == true) && (c == true) && (t < 7) && (ship.getPosition().getDistanceTo(midpoint) >= 325)) {
-  //          t += 1;
-   //         if (t >= 7) {
-    //           b = false;
-    //        }
-    //        i = 0;
-    //        return new ThrustCommand('B', 1, 1);
-   //     }
+        else if ((b == true) && (c == true) && (t < 7) && (ship.getPosition().getDistanceTo(midpoint) >= 325)) {
+            t += 1;
+            if (t >= 7) {
+               b = false;
+            }
+            i = 0;
+            return new ThrustCommand('B', 1, 1);
+        }
         else if ((b == false) && (c == true)) {
             c = false;
             i = 0;
@@ -80,17 +80,25 @@ public class ExampleShip extends BasicSpaceship {
            return new IdleCommand(4.0);
         }
         return new IdleCommand(1.0);
-    }
-/*    {
+    } 
+  /*  {
          ObjectStatus ship = env.getShipStatus();
-         if (ship.getAngle() != getAngleToMidpoint(env)) {
+         int r = 0;
+         if (b == true) {
+            r = ship.getPosition().getAngleTo(midpoint);
+            b = false;
             return new RotateCommand(getAngleToMidpoint(env));
          }
-         else if (ship.getPosition().getDistanceTo(midpoint) > 175) {
-            return new ThrustCommand('B', 1, 1);
+         else if (ship.getPosition().getAngleTo(midpoint) > r) {
+            System.out.println(ship.getPosition().getAngleTo(midpoint));
+            return new RotateCommand(getAngleToMidpoint(env));
          }
-         else if (ship.getPosition().getDistanceTo(midpoint) <= 175) {
-            return new BrakeCommand(0.01);
-         }
-           */  //}
+         //else if (ship.getPosition().getDistanceTo(midpoint) > 200) {
+         //   return new ThrustCommand('B', 1, 1);
+         //}
+         //else if (ship.getPosition().getDistanceTo(midpoint) <= 200) {
+         //   return new BrakeCommand(0.01);
+         //}
+         return new ThrustCommand('B', 1, 1); 
+             } /*/
 }
