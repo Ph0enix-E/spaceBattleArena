@@ -61,7 +61,7 @@ public class ExampleShip extends BasicSpaceship {
                return new RepairCommand(1);
              }
             else if (Math.abs(ship.getSpeed()) > 20) {
-                return new BrakeCommand(0.8);;
+                return new BrakeCommand(0.8);
              }
             return new IdleCommand(1.0);
         }
