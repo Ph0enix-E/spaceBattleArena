@@ -9,7 +9,7 @@ public class ExampleShip extends BasicSpaceship {
     private Point midpoint;
     private boolean b;
     private boolean c;
-    private boolean r;
+    private boolean findTheMiddle;
     private int i;
     private int t;
     public static void main(String[] args)
@@ -25,7 +25,7 @@ public class ExampleShip extends BasicSpaceship {
         this.midpoint = new Point((worldWidth / 2), (worldHeight / 2));
         b = true;
         c = false;
-        r = false;
+        findTheMiddle = false;
         i = 0;
         t = 0;
         return new RegistrationData("-", new Color(255, 255, 255), 0);
@@ -41,27 +41,35 @@ public class ExampleShip extends BasicSpaceship {
     {
         ObjectStatus ship = env.getShipStatus();
 //        ship.getPosition().getDistanceTo(midpoint) > 100
-        if (ship.getSpeed() < 15) {
-            return new ThrustCommand('B', 1, 0.8);
-        }
-        else if ((ship.getHealth() < 91) && (ship.getEnergy() > 20)) {
+        if (findTheMiddle == true) {
+            if (Math.abs(ship.getOrientation() - ship.getPosition().getAngleTo(midpoint)) > 3) {
+               return new RotateCommand(getAngleToMidpoint(env));
+            }
+            else if (ship.getPosition().getDistanceTo(midpoint) > 200) {
+               return new ThrustCommand('B', 1, 1);
+            }
+            else if (ship.getPosition().getDistanceTo(midpoint) <= 200) {
+               return new BrakeCommand(0.01);
+            }
             return new RepairCommand(1);
         }
-        else if (ship.getEnergy() > 90) {
-            return new FireTorpedoCommand('F');
+        else {
+            if (Math.abs(ship.getSpeed()) < 15) {
+               return new ThrustCommand('B', 1, 0.8);
+             }
+            else if ((ship.getHealth() < 91) && (ship.getEnergy() > 20)) {
+               return new RepairCommand(1);
+             }
+            else if (Math.abs(ship.getSpeed()) > 20) {
+                return new BrakeCommand(0.8);;
+             }
+            return new IdleCommand(1.0);
         }
-        return new IdleCommand(1.0);
+        
     } 
   /*  {
          ObjectStatus ship = env.getShipStatus();
-         int r = 0;
-         if (b == true) {
-            r = ship.getPosition().getAngleTo(midpoint);
-            b = false;
-            return new RotateCommand(getAngleToMidpoint(env));
-         }
-         else if (ship.getPosition().getAngleTo(midpoint) > r) {
-            System.out.println(ship.getPosition().getAngleTo(midpoint));
+         if (Math.abs(ship.getOrientation() - ship.getPosition().getAngleTo(midpoint)) > 3) {
             return new RotateCommand(getAngleToMidpoint(env));
          }
          //else if (ship.getPosition().getDistanceTo(midpoint) > 200) {
@@ -70,6 +78,6 @@ public class ExampleShip extends BasicSpaceship {
          //else if (ship.getPosition().getDistanceTo(midpoint) <= 200) {
          //   return new BrakeCommand(0.01);
          //}
-         return new ThrustCommand('B', 1, 1); 
+         return new RepairCommand(1); 
              } /*/
 }
